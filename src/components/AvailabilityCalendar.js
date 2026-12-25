@@ -9,7 +9,7 @@ export default function AvailabilityCalendar({ ranges = [], startDate = "", endD
   const d = new Date(`${month}T00:00:00Z`);
   const first = addDateDays(month, -d.getUTCDay());
   const shift = n => { const next = new Date(`${month}T00:00:00Z`); next.setUTCMonth(next.getUTCMonth() + n); setMonth(next.toISOString().slice(0, 10)); };
-  return <Stack spacing={1}>
+  return <Stack className="storet-calendar" spacing={1}>
     <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       <IconButton size="small" aria-label="Previous month" onClick={() => shift(-1)}><ChevronLeftRoundedIcon /></IconButton>
       <Typography sx={{ fontWeight: 800 }}>{d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</Typography>

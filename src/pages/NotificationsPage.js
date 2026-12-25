@@ -158,7 +158,7 @@ function NotificationsPage() {
   }
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box className="storet-notifications-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Box
         sx={{
           borderBottom: "1px solid",
@@ -223,6 +223,7 @@ function NotificationsPage() {
           </Stack>
 
           <Box
+            className="storet-stats-grid"
             sx={{
               display: "grid",
               gridTemplateColumns: {
@@ -417,7 +418,7 @@ function NotificationTimelineItem({ notification, isLast, onMarkRead }) {
   }
 
   return (
-    <Box sx={{ display: "flex", gap: 2 }}>
+    <Box className="storet-notification-item" sx={{ display: "flex", gap: 2 }}>
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <Avatar
           sx={{
@@ -459,7 +460,7 @@ function NotificationTimelineItem({ notification, isLast, onMarkRead }) {
                 alignItems={{ xs: "flex-start", sm: "center" }}
                 justifyContent="space-between"
               >
-                <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+                <Stack className="storet-notification-heading" direction="row" spacing={1} alignItems="center" flexWrap="wrap">
                   <Typography fontWeight={900}>{notification.title}</Typography>
 
                   <Chip
@@ -488,7 +489,7 @@ function NotificationTimelineItem({ notification, isLast, onMarkRead }) {
                 {notification.description}
               </Typography>
 
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ xs: "stretch", sm: "center" }}>
+              <Stack className="storet-notification-actions" direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ xs: "stretch", sm: "center" }}>
                 {notification.actionTo && notification.actionLabel && (
                   <Button
                     component={RouterLink}

@@ -211,7 +211,7 @@ function ProfilePage({
   }
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box className="storet-profile-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Box
         sx={{
           borderBottom: "1px solid",
@@ -226,7 +226,7 @@ function ProfilePage({
             alignItems={{ xs: "flex-start", md: "center" }}
             justifyContent="space-between"
           >
-            <Stack direction="row" spacing={2.5} sx={{ alignItems: "flex-start", minWidth: 0, flex: 1 }}>
+            <Stack className="storet-profile-identity" direction="row" spacing={2.5} sx={{ alignItems: "flex-start", minWidth: 0, flex: 1 }}>
               <Avatar
                 sx={{
                   flexShrink: 0,
@@ -240,7 +240,7 @@ function ProfilePage({
                 {getInitials(activeUser?.fullName)}
               </Avatar>
 
-              <Box sx={{ minWidth: 0 }}>
+              <Box className="storet-profile-details" sx={{ minWidth: 0 }}>
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1, flexWrap: "wrap", alignItems: "center" }}>
                   <Chip
                     icon={isHostMode ? <HomeWorkRoundedIcon /> : <PersonRoundedIcon />}
@@ -354,6 +354,7 @@ function ProfilePage({
 
           {isRenterMode && (
             <Box
+              className="storet-stats-grid"
               sx={{
                 display: "grid",
                 gridTemplateColumns: {
@@ -396,6 +397,7 @@ function ProfilePage({
 
           {isHostMode && (
             <Box
+              className="storet-stats-grid"
               sx={{
                 display: "grid",
                 gridTemplateColumns: {
@@ -759,8 +761,13 @@ function ProfilePage({
 
                       {canUseRenterMode ? (
                         <Alert severity="info">
-                          Use the profile chip in the navbar to switch between renter
-                          and host mode when your account supports both.
+                          <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+                            Use the profile chip in the navbar to switch between renter
+                            and host mode when your account supports both.
+                          </Box>
+                          <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+                            Open the navigation menu to switch between renter and host mode when your account supports both.
+                          </Box>
                         </Alert>
                       ) : (
                         <Alert
@@ -824,7 +831,7 @@ function StatCard({ icon, label, value, color }) {
 
 function ListingRow({ listing, action }) {
   return (
-    <Card variant="outlined" sx={{ boxShadow: "none" }}>
+    <Card className="storet-profile-row" variant="outlined" sx={{ boxShadow: "none" }}>
       <CardContent sx={{ p: 2.25 }}>
         <Box sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 1.5, alignItems: "center" }}>
           <Box sx={{ minWidth: 0 }}>
@@ -871,7 +878,7 @@ function BookingRequestRow({ request, onCancel }) {
   ].includes(request.status);
 
   return (
-    <Card variant="outlined" sx={{ boxShadow: "none" }}>
+    <Card className="storet-profile-row" variant="outlined" sx={{ boxShadow: "none" }}>
       <CardContent sx={{ p: 2.25 }}>
         <Stack
           direction={{ xs: "column", sm: "row" }}
@@ -925,7 +932,7 @@ function BookingRequestRow({ request, onCancel }) {
 
 function HostMessageRow({ message }) {
   return (
-    <Card variant="outlined" sx={{ boxShadow: "none" }}>
+    <Card className="storet-profile-row" variant="outlined" sx={{ boxShadow: "none" }}>
       <CardContent sx={{ p: 2.25 }}>
         <Stack
           direction={{ xs: "column", sm: "row" }}

@@ -42,7 +42,7 @@ export default function SettingsPage() {
     } catch (e) { setError(e?.message || "Your settings could not be saved. Please try again."); }
     finally { setSaving(false); }
   }
-  return <Container maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
+  return <Container className="storet-settings-page" maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
     <Stack spacing={3}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
         <SettingsRoundedIcon color="primary" />

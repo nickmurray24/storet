@@ -685,7 +685,7 @@ function CreateListingPage({ currentUser, onAddListing }) {
   }
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box className="storet-create-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Box
         sx={{
           borderBottom: "1px solid",
@@ -792,7 +792,7 @@ function CreateListingPage({ currentUser, onAddListing }) {
           <Box sx={{ flex: 1 }}>
             <Card>
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Box component="form" onSubmit={handleSubmit}>
+                <Box component="form" className="storet-listing-form" onSubmit={handleSubmit}>
                   <Stack spacing={3}>
                     <Stack spacing={1}>
                       <Typography variant="h5">Listing basics</Typography>

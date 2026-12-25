@@ -188,7 +188,7 @@ export default function EditListingPage() {
   );
 
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
+    <Container className="storet-edit-page" maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
       <AlertDialog open={Boolean(pendingNavigation)} onOpenChange={(open) => { if (!open) setPendingNavigation(null); }}
         title="Discard listing changes?" description="Your changes have not been saved."
         cancelText="Keep editing" actionText="Discard changes" onAction={() => performNavigation(pendingNavigation)} />

@@ -1,0 +1,286 @@
+/* Phone-only layout layer. Existing tablet, laptop, and desktop rules are unchanged. */
+@media (max-width: 599.95px), (max-width: 899.95px) and (hover: none) and (pointer: coarse) {
+  html { scroll-padding-top: 80px; }
+
+  .app { min-height: 100dvh; }
+  .app .MuiContainer-root { padding-left: 16px; padding-right: 16px; }
+  .app .MuiContainer-disableGutters { padding-left: 0; padding-right: 0; }
+  .app .MuiBox-root,
+  .app .MuiStack-root,
+  .app .MuiCardContent-root { min-width: 0; }
+  .app .MuiTypography-root { overflow-wrap: break-word; }
+  .app .MuiTypography-h1 { font-size: 2rem; line-height: 1.12; }
+  .app .MuiTypography-h2,
+  .app .MuiTypography-h3 { font-size: 1.875rem; line-height: 1.15; }
+  .app .MuiTypography-h4 { font-size: 1.5rem; line-height: 1.25; }
+  .app .MuiTypography-h5 { font-size: 1.25rem; line-height: 1.3; }
+  .app .MuiTypography-h6 { font-size: 1.0625rem; line-height: 1.4; }
+  .app .MuiTypography-body1 { line-height: 1.6; }
+  .app .MuiCard-root { border-radius: 18px; }
+  .app .MuiCardContent-root,
+  .app .MuiCardContent-root:last-child { padding: 20px; }
+  .app .MuiCardActions-root { padding: 0 20px 20px; gap: 8px; flex-wrap: wrap; }
+
+  /* Comfortable touch targets and 16px fields prevent iOS focus zoom. */
+  .app .MuiButton-root,
+  .MuiDialog-root .MuiButton-root,
+  .MuiDrawer-root .MuiButton-root {
+    min-height: 44px;
+    line-height: 1.35;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+  }
+  /* Retain touch height when a desktop action row supplies its own small-button sx. */
+  .app .MuiButtonBase-root.MuiButton-root,
+  .MuiDialog-root .MuiButtonBase-root.MuiButton-root,
+  .MuiDrawer-root .MuiButtonBase-root.MuiButton-root { min-height: 44px; }
+  .app .MuiIconButton-root,
+  .MuiDialog-root .MuiIconButton-root,
+  .MuiDrawer-root .MuiIconButton-root { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+  .app .MuiInputBase-root,
+  .MuiDialog-root .MuiInputBase-root,
+  .MuiDrawer-root .MuiInputBase-root { min-width: 0; }
+  .app .MuiOutlinedInput-root:not(.MuiInputBase-multiline),
+  .MuiDialog-root .MuiOutlinedInput-root:not(.MuiInputBase-multiline),
+  .MuiDrawer-root .MuiOutlinedInput-root:not(.MuiInputBase-multiline) { min-height: 48px; }
+  .app .MuiInputBase-input,
+  .MuiDialog-root .MuiInputBase-input,
+  .MuiDrawer-root .MuiInputBase-input { font-size: 16px; min-width: 0; }
+  input[type="date"] { min-width: 0; max-width: 100%; }
+  .app .MuiFormControl-root { min-width: 0; }
+  .app .MuiFormControlLabel-root { min-height: 44px; margin-right: 0; }
+  .app .MuiFormControlLabel-label { font-size: 0.9375rem; }
+  .app .MuiChip-root { max-width: 100%; flex-shrink: 0; }
+  .app .MuiChip-label { font-size: 0.75rem; }
+  .app .MuiChip-clickable { min-height: 36px; }
+  .app .MuiToggleButton-root { min-height: 44px; font-size: 0.8125rem; }
+  .app .MuiAlert-root { flex-wrap: wrap; gap: 0; border-radius: 14px; }
+  .app .MuiAlert-message { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+  .app .MuiAlert-action { margin-left: auto; margin-right: 0; padding-left: 0; max-width: 100%; }
+  .app .MuiAlert-action .MuiButton-root { white-space: normal; text-align: center; }
+
+  /* One fixed-height header replaces the wrapped desktop link row. */
+  .app .storet-navbar .MuiToolbar-root {
+    min-height: 64px; padding: 8px 0; flex-wrap: nowrap; gap: 8px;
+  }
+  .app .storet-navbar .MuiToolbar-root > a { gap: 10px; }
+  .app .storet-navbar .MuiToolbar-root > a .MuiAvatar-root { width: 34px; height: 34px; }
+  .app .storet-navbar .MuiToolbar-root > a .MuiTypography-caption { display: none; }
+  .app .storet-desktop-nav { display: none; }
+  .app .storet-mobile-nav { display: flex; }
+  .app .storet-mobile-footer { display: flex; }
+  .app .storet-mobile-menu .MuiListItemButton-root { min-height: 52px; }
+
+  /* Landing: introduction, sample space, then the three feature cards. */
+  .app .storet-landing { --landing-page-pad: 24px; --landing-card-padding: 20px; }
+  .app .storet-landing-header { flex-wrap: nowrap; gap: 8px; min-height: 68px; }
+  .app .storet-landing-header > a { gap: 8px; }
+  .app .storet-landing-header > a .MuiAvatar-root { width: 32px; height: 32px; }
+  .app .storet-landing-header > a .MuiTypography-caption { display: none; }
+  .app .storet-landing-links { flex-wrap: nowrap; gap: 6px; }
+  .app .storet-landing-links .MuiButton-root { padding: 8px 10px; font-size: 0.75rem; min-width: 0; }
+  .app .storet-landing-links > a:first-child,
+  .app .storet-landing-links > a:last-child { display: none; }
+  .app .storet-landing-grid { gap: 24px; }
+  .app .storet-landing-intro { display: contents; }
+  .app .storet-landing-copy { grid-row: 1; }
+  .app .storet-landing-copy .MuiTypography-h1 { font-size: 2.1rem; line-height: 1.08; }
+  .app .storet-landing-copy > .MuiChip-root { height: auto; min-height: 30px; }
+  .app .storet-landing-copy > .MuiChip-root .MuiChip-label { white-space: normal; padding-top: 5px; padding-bottom: 5px; }
+  .app .storet-landing-example { grid-row: 2; }
+  .app .storet-landing-example img { height: auto; aspect-ratio: 1.65; border-radius: 12px; }
+  .app .storet-landing-features { grid-row: 3; margin-top: 0; }
+  .app .storet-landing-features .MuiCardContent-root { padding: 16px; }
+  .app .storet-landing-features .MuiAvatar-root { width: 36px; height: 36px; }
+
+  /* Login, registration, and password recovery put the form first. */
+  .app .storet-auth > header .MuiTypography-caption { display: none; }
+  .app .storet-auth > header > .MuiContainer-root > .MuiStack-root { justify-content: space-between; gap: 12px; }
+  .app .storet-auth > header .MuiAvatar-root { width: 34px; height: 34px; }
+  .app .storet-auth > header .MuiButton-root { padding: 10px 12px; font-size: 0.8125rem; }
+  .app .storet-auth > header .MuiButton-endIcon { display: none; }
+  .app .storet-auth > .MuiContainer-root { padding-top: 24px; padding-bottom: 32px; }
+  .app .storet-auth-layout { gap: 28px; }
+  .app .storet-auth-layout > * { margin: 0; }
+  .app .storet-auth-form { order: -1; max-width: 100%; }
+  .app .storet-auth-form .MuiTypography-h4 { font-size: 1.75rem; }
+  .app .storet-auth-intro { width: 100%; gap: 20px; }
+  .app .storet-auth-intro > * { margin: 0; }
+  .app .storet-auth-intro .MuiTypography-h1 { font-size: 1.65rem; line-height: 1.2; }
+  .app .storet-auth-intro .MuiTypography-h6 { font-size: 0.9375rem; }
+
+  /* Reusable compact statistic tiles on Explore, Profile, Notifications, and Host. */
+  .app .storet-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .app .storet-stats-grid .MuiCardContent-root { padding: 14px; }
+  .app .storet-stats-grid .MuiCardContent-root > .MuiStack-root > :first-child { display: none; }
+  .app .storet-stats-grid .MuiCardContent-root > .MuiStack-root > :last-child { margin-left: 0; }
+  .app .storet-stats-grid .MuiTypography-h4,
+  .app .storet-stats-grid .MuiTypography-h5 { font-size: 1.6rem; }
+  .app .storet-stats-grid .MuiTypography-body1 { font-size: 0.8125rem; line-height: 1.4; }
+  .app .storet-stats-grid .MuiTypography-body2 { font-size: 0.75rem; line-height: 1.45; }
+
+  /* Search stays available; the long filter form lives in a bottom sheet. */
+  .app .storet-explore-page > .MuiBox-root > .MuiContainer-root { padding-top: 24px; padding-bottom: 20px; }
+  .app .storet-explore-page > .MuiBox-root > .MuiContainer-root > .MuiStack-root:first-child { gap: 16px; }
+  .app .storet-explore-page > .MuiBox-root > .MuiContainer-root > .MuiStack-root:first-child > * { margin-top: 0; }
+  .app .storet-explore-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px;
+  }
+  .app .storet-explore-stats > .MuiCard-root { margin: 0; }
+  .app .storet-explore-stats .MuiCardContent-root { padding: 12px; }
+  .app .storet-explore-stats .MuiAvatar-root { display: none; }
+  .app .storet-explore-stats .MuiCardContent-root .MuiBox-root { margin-left: 0; }
+  .app .storet-explore-stats .MuiTypography-h5 { font-size: 1.4rem; }
+  .app .storet-explore-stats .MuiTypography-body1 { font-size: 0.75rem; line-height: 1.4; }
+  .app .storet-list-filters { display: none; }
+  .app .storet-mobile-search { display: grid; }
+  .app .storet-explore-card .MuiCardActionArea-root > .MuiBox-root { height: 200px; }
+  .app .storet-explore-card .MuiCardActionArea-root > .MuiBox-root > .MuiBox-root:last-child { left: 16px; right: 16px; bottom: 16px; }
+  .app .storet-explore-card .MuiTypography-h5 { font-size: 1.25rem; }
+  .app .storet-explore-card .MuiCardActions-root > .MuiButton-root { margin-left: 0; flex: 1; padding-left: 10px; padding-right: 10px; }
+  .storet-filter-sheet.MuiDrawer-paper {
+    max-height: 90vh; max-height: 90dvh; border-radius: 24px 24px 0 0; display: flex; overflow: hidden;
+  }
+  .storet-filter-sheet-content { padding: 24px 20px 16px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+  .storet-filter-sheet .MuiToggleButton-root { min-height: 44px; }
+
+  /* Listing content stays in normal flow; the phone shortcut jumps to booking. */
+  .app .storet-listing-page { padding-bottom: 24px; }
+  .app .storet-has-booking-bar { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .app .storet-listing-page > .MuiBox-root > .MuiContainer-root { padding-top: 16px; padding-bottom: 24px; }
+  .app .storet-listing-page > .MuiContainer-root { padding-top: 20px; padding-bottom: 24px; }
+  .app .storet-listing-page .MuiCardActionArea-root > .MuiBox-root { padding: 20px; min-height: 250px; }
+  .app .storet-listing-page .MuiCardActionArea-root > .MuiBox-root .MuiChip-root { height: 28px; }
+  .app .storet-gallery-thumbnails {
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; overscroll-behavior-x: contain;
+  }
+  .app .storet-gallery-thumbnails > .MuiCard-root { flex: 0 0 112px; border-radius: 12px; }
+  .app .storet-gallery-thumbnails .MuiCardActionArea-root > img { height: 84px; }
+  .app .storet-gallery-thumbnails .MuiCardActionArea-root > .MuiBox-root { padding: 0; min-height: 0; }
+  .app .storet-booking-panel { scroll-margin-top: 80px; outline: none; }
+  .app .storet-booking-panel:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; border-radius: 18px; }
+  .app .storet-mobile-booking-bar {
+    display: flex;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1100; padding: 12px 16px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)); gap: 12px;
+    align-items: center; justify-content: space-between; background: rgba(255,255,255,0.97);
+    border-top: 1px solid #e2e8f0; box-shadow: 0 -4px 24px rgba(15,23,42,0.06);
+    backdrop-filter: blur(12px);
+  }
+  .app .storet-mobile-booking-bar .MuiButton-root { flex-shrink: 0; }
+  .app .storet-calendar .MuiButton-root { min-height: 40px; height: 40px; min-width: 0; padding: 0; font-size: 0.8125rem; }
+  .app .storet-calendar .MuiIconButton-root { padding: 8px; }
+
+  /* Listing creation/editing, photos, and account preferences. */
+  .app .storet-create-page > .MuiBox-root > .MuiContainer-root { padding-top: 16px; padding-bottom: 24px; }
+  .app .storet-create-page > .MuiContainer-root,
+  .app .storet-edit-page { padding-top: 24px; padding-bottom: 32px; }
+  .app .storet-listing-form > .MuiStack-root { gap: 24px; }
+  .app .storet-listing-form > .MuiStack-root > * { margin-top: 0; }
+  .app .storet-photo-row { padding: 12px; }
+  .app .storet-photo-row img { height: 150px; border-radius: 10px; }
+  .app .storet-photo-row .storet-photo-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .app .storet-photo-row .MuiButton-root { font-size: 0.75rem; padding: 8px; }
+  .app .storet-settings-page .MuiTypography-h3 { font-size: 1.875rem; }
+  .app .storet-settings-page .MuiCardContent-root > .MuiStack-root > .MuiBox-root:last-child { gap: 12px; }
+  .app .storet-settings-page .MuiCardContent-root > .MuiStack-root > .MuiBox-root:last-child > .MuiButton-root { width: 100%; }
+  .app .storet-settings-page .MuiSwitch-root { flex-shrink: 0; }
+  .app .storet-support-page > .MuiStack-root > .MuiBox-root:first-child { padding: 24px; border-radius: 20px; }
+  .app .storet-support-page #contact-support { scroll-margin-top: 80px; }
+  .app .storet-support-page .MuiAccordionSummary-root { padding-left: 16px; padding-right: 16px; }
+  .app .storet-support-page .MuiAccordionDetails-root { padding-left: 16px; padding-right: 16px; }
+
+  /* Checkout shows the amount and dates before the payment action. */
+  .app .storet-checkout-page { padding-top: 24px; padding-bottom: 32px; }
+  .app .storet-rental-date { border-radius: 12px; }
+  .app .storet-checkout-grid .storet-booking-summary { order: -1; }
+  .app .storet-summary-row { gap: 12px; }
+  .app .storet-summary-row > :first-child { flex: 1; }
+  .app .storet-summary-row > :last-child { margin: 0; max-width: 62%; }
+
+  /* Notifications, profile rows, and host dashboard sections. */
+  .app .storet-notifications-page .MuiToggleButtonGroup-root {
+    display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .app .storet-notifications-page .MuiToggleButtonGroup-grouped { margin: 0; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 4px; }
+  .app .storet-notification-item { display: block; }
+  .app .storet-notification-item > .MuiBox-root:first-child { display: none; }
+  .app .storet-notification-item .MuiCardContent-root { padding: 16px; }
+  .app .storet-notification-heading { flex-wrap: wrap; gap: 8px; align-items: center; }
+  .app .storet-notification-heading > * { margin: 0; }
+  .app .storet-notification-heading > .MuiTypography-root { flex: 1 0 100%; font-weight: 800; line-height: 1.4; }
+  .app .storet-notification-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .app .storet-notification-actions > .MuiButton-root { min-width: 0; margin: 0; align-self: stretch; padding: 8px 4px; font-size: 0.8125rem; white-space: nowrap; }
+  .app .storet-notification-actions > .MuiButton-root:only-child { grid-column: 1 / -1; justify-self: start; }
+  .app .storet-notification-actions .MuiButton-startIcon { margin-left: 0; margin-right: 4px; }
+  .app .storet-notification-actions .MuiButton-endIcon { margin-left: 4px; margin-right: 0; }
+  .app .storet-notification-actions .MuiButton-startIcon > svg,
+  .app .storet-notification-actions .MuiButton-endIcon > svg { font-size: 16px; }
+  .app .storet-profile-page > .MuiBox-root > .MuiContainer-root { padding-top: 24px; padding-bottom: 24px; }
+  .app .storet-profile-page > .MuiBox-root > .MuiContainer-root > .MuiStack-root > .MuiStack-root:empty { display: none; }
+  .app .storet-profile-row .MuiCardContent-root { padding: 16px; }
+  .app .storet-profile-row a > .MuiAvatar-root { display: none; }
+  .app .storet-profile-identity { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; }
+  .app .storet-profile-identity > .MuiAvatar-root { grid-row: 2; grid-column: 1; width: 56px; height: 56px; font-size: 1.25rem; }
+  .app .storet-profile-details { display: contents; }
+  .app .storet-profile-details > .MuiStack-root { grid-row: 1; grid-column: 1 / -1; margin: 0; }
+  .app .storet-profile-details > .MuiTypography-h2 { grid-row: 2; grid-column: 2; font-size: 1.75rem; }
+  .app .storet-profile-details > .MuiTypography-body1 { grid-row: 3; grid-column: 1 / -1; margin: 0; overflow-wrap: anywhere; }
+  .app .storet-profile-row .MuiAvatar-root { width: 32px; height: 32px; }
+  .app .storet-profile-row .MuiTypography-body2 { font-size: 0.8125rem; }
+  .app .storet-profile-row .MuiCardContent-root > .MuiStack-root > .MuiStack-root:last-child { align-self: stretch; justify-content: flex-start; }
+  .app .storet-profile-row .MuiCardContent-root > .MuiStack-root > .MuiStack-root:last-child > .MuiButton-root { flex: 1; }
+  .app .storet-host-page > .MuiBox-root > .MuiContainer-root { padding-top: 24px; padding-bottom: 24px; }
+  .app .storet-host-page > .MuiContainer-root { margin-top: 20px; }
+  .app .storet-desktop-section-links,
+  .app .storet-desktop-section-label { display: none; }
+  .app .storet-mobile-section-select { display: flex; }
+  .app .storet-dashboard-section.MuiAccordion-root { border-radius: 18px !important; scroll-margin-top: 80px; }
+  .app .storet-dashboard-section .MuiAccordionSummary-root { padding: 20px 16px; }
+  .app .storet-dashboard-section .MuiAccordionDetails-root { padding: 0 16px 20px; }
+  .app .storet-dashboard-section-heading { flex-direction: column; align-items: stretch; gap: 12px; padding-right: 8px; }
+  .app .storet-dashboard-section-heading > * { margin: 0; }
+  .app .storet-dashboard-section-heading .MuiTypography-overline { font-size: 0.625rem; letter-spacing: 0.08em; }
+  .app .storet-dashboard-section-heading .MuiTypography-h5 { font-size: 1.1875rem; }
+  .app .storet-dashboard-section-heading .MuiTypography-body2 { font-size: 0.8125rem; }
+  .app .storet-section-summary { margin-left: 0; max-width: 100%; align-self: flex-start; text-align: left; }
+  .app .storet-section-summary > .MuiStack-root { flex-direction: row; align-items: center; justify-content: flex-start; }
+  .app .storet-analytics-summary-container { width: 100%; }
+  .app .storet-section-summary > .storet-analytics-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; width: 100%; align-items: center; }
+  .app .storet-analytics-summary > * { margin: 0; }
+  .app .storet-analytics-summary > .MuiTypography-root:first-child { font-size: 1.125rem; line-height: 1.4; font-weight: 800; }
+  .app .storet-analytics-summary > .MuiTypography-caption { text-align: right; }
+  .app .storet-analytics-summary > .MuiChip-root { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+  .app .storet-host-listing-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .app .storet-host-listing-actions > span,
+  .app .storet-host-listing-actions .MuiButton-root { width: 100%; }
+  .app .storet-host-listing-actions .MuiButton-root { padding-left: 8px; padding-right: 8px; }
+  .app .storet-host-wrap-row { flex-wrap: wrap; gap: 8px; }
+  .app .storet-booking-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .app .storet-booking-actions .MuiButton-root { width: 100%; padding: 8px; font-size: 0.8125rem; }
+  .app .storet-booking-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .app .storet-booking-actions .MuiButton-startIcon { margin-right: 4px; }
+  .app .storet-host-page .MuiTabs-root { min-width: 0; max-width: 100%; }
+  .app .storet-host-page .MuiTab-root { min-width: 80px; padding-left: 12px; padding-right: 12px; }
+
+  /* Fit maps to the actual phone viewport, including browser chrome changes. */
+  .app .storet-map-view > .MuiBox-root:first-child { height: calc(100vh - 64px); height: calc(100dvh - 64px); min-height: 280px; }
+  .app .storet-map-view .leaflet-popup-content { max-width: calc(100vw - 48px); }
+  .app .storet-map-view .leaflet-popup-content > * { max-width: 100%; }
+  .app .storet-map-view .leaflet-popup-close-button { width: 40px; height: 40px; }
+  .app .storet-map-view .MuiDrawer-paper { max-height: 90dvh; }
+  .storet-map-filter-drawer .MuiDrawer-paper { max-height: 90vh; max-height: 90dvh; border-radius: 24px 24px 0 0; overflow: hidden; }
+  .storet-map-filter-drawer .MuiDrawer-paper > .MuiBox-root { max-height: 90vh; max-height: 90dvh; min-height: 0; }
+  .storet-map-filter-drawer .MuiDrawer-paper > .MuiBox-root > .MuiButton-root { flex-shrink: 0; }
+
+  /* Dialogs retain a scrollable body and visible actions on short screens. */
+  .MuiDialog-root .MuiDialog-paper { margin: 12px; width: calc(100% - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); border-radius: 20px; }
+  .MuiDialog-root .MuiDialogTitle-root { padding: 20px; font-size: 1.25rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .MuiDialog-root .MuiDialogContent-root { padding-left: 20px; padding-right: 20px; overscroll-behavior: contain; }
+  .MuiDialog-root .MuiDialogActions-root { flex-wrap: wrap; gap: 8px; padding: 16px 20px; }
+  .MuiDialog-root .MuiDialogActions-root > .MuiButton-root { flex: 1 1 100px; margin-left: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}

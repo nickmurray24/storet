@@ -371,7 +371,7 @@ function ListingDetailsPage({
 
   if (!listing && storetApp?.listingsAreLoading) {
     return (
-      <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+      <Box className="storet-listing-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
         <LinearProgress />
         <Container maxWidth="md" sx={{ py: 8 }}>
           <Card>
@@ -396,7 +396,7 @@ function ListingDetailsPage({
 
   if (!listing) {
     return (
-      <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+      <Box className="storet-listing-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
         <Container maxWidth="md" sx={{ py: 8 }}>
           {storetApp?.listingsError && (
             <Alert severity="warning" sx={{ mb: 3 }}>
@@ -523,7 +523,7 @@ function ListingDetailsPage({
   }
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box className={`storet-listing-page${!isOwnListing && listingIsActive ? " storet-has-booking-bar" : ""}`} sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Box
         sx={{
           borderBottom: "1px solid",
@@ -709,7 +709,7 @@ function ListingDetailsPage({
               </Card>
 
               {galleryImages.length > 1 && (
-                <Box
+                <Box className="storet-gallery-thumbnails"
                   sx={{
                     display: "grid",
                     gridTemplateColumns: {
@@ -1020,7 +1020,7 @@ function ListingDetailsPage({
             </Stack>
           </Box>
 
-          <Box sx={{ width: { xs: "100%", lg: 360 } }}>
+          <Box id="listing-booking" tabIndex={-1} className="storet-booking-panel" sx={{ width: { xs: "100%", lg: 360 } }}>
             <Card>
               <CardContent sx={{ p: 3 }}>
                 <Stack spacing={2.5}>
@@ -1188,6 +1188,19 @@ function ListingDetailsPage({
           </Box>
         </Stack>
       </Container>
+
+      {!isOwnListing && listingIsActive && (
+        <Box className="storet-mobile-booking-bar" sx={{ display: { xs: "flex", sm: "none" } }}>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="caption" color="text.secondary">{activeBookingRequest ? "Your reservation" : "Storage rate"}</Typography>
+            <Typography sx={{ fontWeight: 800, fontSize: "1.125rem" }}>{selectedPricingOption?.display || listing.priceDisplay}</Typography>
+          </Box>
+          <Button component="a" href="#listing-booking" variant="contained"
+            onClick={() => document.getElementById("listing-booking")?.focus({ preventScroll: true })}>
+            {activeBookingRequest ? "View booking" : "Choose dates"}
+          </Button>
+        </Box>
+      )}
 
       <Dialog
         open={galleryIndex !== null}
