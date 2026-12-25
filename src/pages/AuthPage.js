@@ -349,6 +349,7 @@ function AuthPage({ onLogin }) {
 
   return (
     <Box
+      className="storet-auth"
       sx={{
         minHeight: "100vh",
         bgcolor: "background.default",
@@ -437,11 +438,12 @@ function AuthPage({ onLogin }) {
         }}
       >
         <Stack
+          className="storet-auth-layout"
           direction={{ xs: "column", md: "row" }}
           spacing={{ xs: 4, md: 7 }}
           alignItems="center"
         >
-          <Stack spacing={3} sx={{ flex: 1 }}>
+          <Stack className="storet-auth-intro" spacing={3} sx={{ flex: 1 }}>
             <Chip
               label={pageCopy.eyebrow}
               color="primary"
@@ -517,7 +519,7 @@ function AuthPage({ onLogin }) {
             </Stack>
           </Stack>
 
-          <Box sx={{ width: "100%", maxWidth: 460 }}>
+          <Box className="storet-auth-form" sx={{ width: "100%", maxWidth: 460 }}>
             <Card>
               <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
                 <Stack spacing={3}>

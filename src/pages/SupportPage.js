@@ -117,7 +117,7 @@ export default function SupportPage() {
   }
 
   return (
-    <Container component="main" maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+    <Container className="storet-support-page" component="main" maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
       <Stack spacing={3.5}>
         <Box sx={{ p: { xs: 3, md: 4 }, borderRadius: "24px", bgcolor: "primary.main", color: "primary.contrastText",
           background: "linear-gradient(120deg, #1d4ed8, #2563eb 65%, #0f766e)" }}>

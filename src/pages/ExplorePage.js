@@ -1,5 +1,6 @@
+import { PHONE_MEDIA_QUERY } from "../utils/responsive";
 import { isListingOwnedByUser } from "../utils/listingOwnershipUtils";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Alert,
@@ -13,6 +14,9 @@ import {
   Chip,
   Container,
   Divider,
+  Drawer,
+  IconButton,
+  useMediaQuery,
   FormControl,
   InputAdornment,
   InputLabel,
@@ -37,6 +41,7 @@ import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import StraightenRoundedIcon from "@mui/icons-material/StraightenRounded";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import MapRoundedIcon from "@mui/icons-material/MapRounded";
 import ViewListRoundedIcon from "@mui/icons-material/ViewListRounded";
@@ -148,6 +153,11 @@ function ExplorePage({
   const [minPriceInput, setMinPriceInput] = useState("");
   const [maxPriceInput, setMaxPriceInput] = useState("");
   const [viewMode, setViewMode] = useState("list");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
+  useEffect(() => { if (!isPhone) setMobileFiltersOpen(false); }, [isPhone]);
+  const activeFilterCount = [searchQuery.trim(), storageType !== "All", listingType !== "All",
+    bookingType !== "All", minPriceInput.trim(), maxPriceInput.trim()].filter(Boolean).length;
 
   const storageTypes = useMemo(() => {
     const uniqueTypes = new Set(
@@ -456,7 +466,7 @@ function ExplorePage({
   );
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box className="storet-explore-page" sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       {storetApp?.listingsAreLoading && <LinearProgress />}
 
       {storetApp?.listingsError && (
@@ -540,6 +550,7 @@ function ExplorePage({
           </Stack>
 
           <Stack
+            className="storet-explore-stats"
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
             sx={{ mt: 4 }}
@@ -637,8 +648,15 @@ function ExplorePage({
             }
           />
         ) : (
+        <>
+        <Box className="storet-mobile-search" sx={{ display: { xs: "grid", sm: "none" }, gridTemplateColumns: "minmax(0, 1fr) auto", gap: 1, mb: 2.5 }}>
+          <TextField label="Search spaces" size="small" fullWidth value={searchQuery}
+            onChange={event => setSearchQuery(event.target.value)} type="search" />
+          <Button variant="outlined" startIcon={<TuneRoundedIcon />} onClick={() => setMobileFiltersOpen(true)}
+            aria-haspopup="dialog" aria-expanded={mobileFiltersOpen}>Filters{activeFilterCount ? ` (${activeFilterCount})` : ""}</Button>
+        </Box>
         <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
-          <Card tabIndex={0} role="region" aria-label="Search filters"
+          <Card className="storet-list-filters" tabIndex={0} role="region" aria-label="Search filters"
             sx={{
               width: { xs: "100%", lg: 320 },
               alignSelf: "flex-start",
@@ -717,7 +735,7 @@ function ExplorePage({
                     (Array.isArray(listing.images) ? listing.images[0] : "");
 
                   return (
-                    <Card key={listing.id} sx={{ overflow: "hidden" }}>
+                    <Card className="storet-explore-card" key={listing.id} sx={{ overflow: "hidden" }}>
                       <CardActionArea component={RouterLink} to={listingPath}>
                         <Box
                           sx={{
@@ -941,9 +959,20 @@ function ExplorePage({
             )}
           </Box>
         </Stack>
-
+        </>
         )}
       </Container>
+      <Drawer anchor="bottom" open={isPhone && mobileFiltersOpen} onClose={() => setMobileFiltersOpen(false)}
+        slotProps={{ paper: { className: "storet-filter-sheet", role: "dialog", "aria-modal": true, "aria-labelledby": "storet-filter-title" } }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ p: 2, borderBottom: "1px solid", borderColor: "divider", flexShrink: 0 }}>
+          <Typography variant="h6" id="storet-filter-title">Search filters</Typography>
+          <IconButton aria-label="Close search filters" onClick={() => setMobileFiltersOpen(false)}><CloseRoundedIcon /></IconButton>
+        </Stack>
+        <Box className="storet-filter-sheet-content">{filterControls}</Box>
+        <Box sx={{ p: 2, pb: "max(16px, env(safe-area-inset-bottom))", borderTop: "1px solid", borderColor: "divider", flexShrink: 0 }}>
+          <Button fullWidth variant="contained" onClick={() => setMobileFiltersOpen(false)}>Show {filteredListings.length} {filteredListings.length === 1 ? "space" : "spaces"}</Button>
+        </Box>
+      </Drawer>
     </Box>
   );
 }

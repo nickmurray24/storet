@@ -897,7 +897,7 @@ function ExploreMapView({
   };
 
   return (
-    <Stack spacing={2} sx={{ width: "100%" }}>
+    <Stack className="storet-map-view" spacing={2} sx={{ width: "100%" }}>
       <Box
         sx={{
           position: "relative",
@@ -969,8 +969,8 @@ function ExploreMapView({
             <TileLayer
               url={tileLayer.url}
               attribution={tileLayer.attribution}
-              tileSize={tileLayer.tileSize}
-              zoomOffset={tileLayer.zoomOffset}
+              tileSize={tileLayer.tileSize ?? 256}
+              zoomOffset={tileLayer.zoomOffset ?? 0}
               maxZoom={tileLayer.maxZoom}
               detectRetina={tileLayer.detectRetina}
             />
@@ -1114,6 +1114,7 @@ function ExploreMapView({
         </Card>
 
         <Drawer
+          className="storet-map-filter-drawer"
           anchor="bottom"
           open={mobileFiltersOpen}
           onClose={() => setMobileFiltersOpen(false)}

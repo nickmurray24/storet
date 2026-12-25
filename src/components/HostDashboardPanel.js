@@ -17,6 +17,10 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
   LinearProgress,
   Skeleton,
   Stack,
@@ -459,10 +463,12 @@ function DashboardSection({
   onToggle,
   onEntered,
   summary,
+  summaryClassName = "",
   children,
 }) {
   return (
     <Accordion
+      className="storet-dashboard-section"
       id={id}
       disableGutters
       elevation={0}
@@ -496,6 +502,7 @@ function DashboardSection({
           spacing={2}
           alignItems="center"
           justifyContent="space-between"
+          className="storet-dashboard-section-heading"
           sx={{ width: "100%", pr: 2, minWidth: 0, alignItems: "center", justifyContent: "space-between", "& > :first-of-type": { minWidth: 0, flex: 1 } }}
         >
           <Box>
@@ -518,7 +525,7 @@ function DashboardSection({
             )}
           </Box>
 
-          <Box sx={{ ml: "auto", flexShrink: 0, maxWidth: { xs: 130, sm: 240 }, display: "flex", alignSelf: "center", alignItems: "center", justifyContent: "flex-end", textAlign: "right",
+          <Box className={`storet-section-summary${summaryClassName ? ` ${summaryClassName}` : ""}`} sx={{ ml: "auto", flexShrink: 0, maxWidth: { xs: 130, sm: 240 }, display: "flex", alignSelf: "center", alignItems: "center", justifyContent: "flex-end", textAlign: "right",
             "& > .MuiStack-root": { alignItems: "flex-end", justifyContent: "flex-end", flexWrap: "wrap" },
             "& .MuiChip-root": { maxWidth: "100%", height: "auto", minHeight: 24 },
             "& .MuiChip-label": { whiteSpace: "normal", py: 0.5, overflowWrap: "anywhere" } }}>
@@ -579,11 +586,23 @@ function DashboardSectionNav({ activeSection, onOpenSection, counts }) {
       }}
     >
       <CardContent sx={{ p: 2.5 }}>
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", px: 1.5, fontWeight: 900 }}>
+        <FormControl className="storet-mobile-section-select" fullWidth sx={{ display: { xs: "flex", sm: "none" } }}>
+          <InputLabel id="storet-dashboard-jump-label" shrink>Dashboard sections</InputLabel>
+          <Select labelId="storet-dashboard-jump-label" label="Dashboard sections" displayEmpty
+            value={navItems.some(item => item.id === activeSection) ? activeSection : ""}
+            onChange={event => onOpenSection(event.target.value)}
+            renderValue={value => navItems.find(item => item.id === value)?.label || "Jump to a section"}>
+            {navItems.map(item => <MenuItem key={item.id} value={item.id}>
+              {item.label}{item.count !== undefined ? ` · ${item.count}` : ""}
+            </MenuItem>)}
+          </Select>
+        </FormControl>
+        <Typography className="storet-desktop-section-label" variant="caption" color="text.secondary" sx={{ display: "block", px: 1.5, fontWeight: 900 }}>
           Dashboard sections
         </Typography>
 
         <Stack
+          className="storet-desktop-section-links"
           direction={{ xs: "row", md: "column" }}
           spacing={1}
           useFlexGap
@@ -632,7 +651,7 @@ function BookingActionButtons({ request, onUpdateBookingRequestStatus, onUpdateB
   const primaryAction = getBookingRequestPrimaryAction(request);
 
   return (
-    <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 2 }}>
+    <Stack className="storet-host-wrap-row storet-booking-actions" direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 2 }}>
       {request.status === BOOKING_STATUSES.PENDING && (
         <>
           <Button
@@ -794,7 +813,7 @@ function BookingRequestCard({ request, onUpdateBookingRequestStatus, onUpdateBoo
           justifyContent="space-between"
           sx={{ mb: 1.5 }}
         >
-          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+          <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap">
             <Chip
               icon={chipProps.icon}
               label={request.status}
@@ -901,7 +920,7 @@ function AttentionItem({
             </Typography>
           </Box>
 
-          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+          <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap">
             {chips.map((chip) => (
               <Chip
                 key={chip.label}
@@ -914,7 +933,7 @@ function AttentionItem({
           </Stack>
         </Stack>
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 2 }}>
+        <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 2 }}>
           {hasOpenRequests && (
             <Button
               variant="contained"
@@ -1103,7 +1122,7 @@ function MessageCard({ message, onUpdateHostMessageStatus }) {
         </Typography>
         <Typography sx={{ mb: 2 }}>{message.message}</Typography>
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+        <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap">
           <Button
             variant={isRead ? "outlined" : "contained"}
             size="small"
@@ -1315,7 +1334,7 @@ function HostListingCard({
           ))}
         </Box>
 
-        <Stack direction="row" spacing={0.75} useFlexGap flexWrap="wrap"
+        <Stack className="storet-host-listing-actions" direction="row" spacing={0.75} useFlexGap flexWrap="wrap"
           sx={{ flexWrap: "wrap", alignItems: "center", "& .MuiButton-root": { px: 1.25, py: 0.375, minHeight: 28, fontSize: "0.75rem" },
             "& .MuiButton-startIcon": { mr: 0.5, "& > *:nth-of-type(1)": { fontSize: 16 } } }}>
           <Button
@@ -2116,7 +2135,7 @@ function HostDashboardPanel({
         </DialogActions>
       </MuiDialog>
 
-      <Box sx={{ minHeight: "100vh", bgcolor: "background.default", pb: 6 }}>
+      <Box className="storet-host-page" sx={{ minHeight: "100vh", bgcolor: "background.default", pb: 6 }}>
       <Box
         sx={(theme) => ({
           borderBottom: "1px solid",
@@ -2196,6 +2215,7 @@ function HostDashboardPanel({
         )}
 
         <Box
+          className="storet-stats-grid"
           sx={{
             display: "grid",
             gridTemplateColumns: {
@@ -2323,7 +2343,7 @@ function HostDashboardPanel({
           onToggle={() => toggleSection(DASHBOARD_SECTIONS.requests)}
           onEntered={() => handleSectionEntered(DASHBOARD_SECTIONS.requests)}
           summary={
-            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap">
               <Chip label={`${pendingRequestCount} pending`} color="warning" size="small" sx={{ fontWeight: 900 }} />
               <Chip label={`${waitlistedCount} waitlisted`} color="info" size="small" sx={{ fontWeight: 900 }} />
             </Stack>
@@ -2445,7 +2465,7 @@ function HostDashboardPanel({
           onToggle={() => toggleSection(DASHBOARD_SECTIONS.listings)}
           onEntered={() => handleSectionEntered(DASHBOARD_SECTIONS.listings)}
           summary={
-            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            <Stack className="storet-host-wrap-row" direction="row" spacing={1} useFlexGap flexWrap="wrap">
               <Chip label={`${activeCount} active`} color="success" size="small" sx={{ fontWeight: 900 }} />
               <Chip label={`${pausedCount} paused`} variant="outlined" size="small" sx={{ fontWeight: 900 }} />
             </Stack>
@@ -2551,12 +2571,13 @@ function HostDashboardPanel({
           id={DASHBOARD_SECTIONS.analytics}
           eyebrow="Analytics"
           title="Performance and revenue"
+          summaryClassName="storet-analytics-summary-container"
           description="Backend-powered revenue, pipeline, rating, and listing performance insights."
           expanded={expandedSections[DASHBOARD_SECTIONS.analytics]}
           onToggle={() => toggleSection(DASHBOARD_SECTIONS.analytics)}
           onEntered={() => handleSectionEntered(DASHBOARD_SECTIONS.analytics)}
           summary={
-            <Stack spacing={0.25} alignItems="flex-end">
+            <Stack className="storet-analytics-summary" spacing={0.25} alignItems="flex-end">
               <Typography fontWeight={900} sx={{ fontVariantNumeric: "tabular-nums" }}>
                 {formatMoneyExact(getHostAnalyticsSummaryValue(backendSummary, "grossRevenue", 0))}
               </Typography>

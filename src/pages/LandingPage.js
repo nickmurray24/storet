@@ -35,7 +35,7 @@ const useCases = ["College summer storage", "Apartment moves", "Garage overflow"
 
 function LandingPage() {
   return (
-    <Box sx={{
+    <Box className="storet-landing" sx={{
       minHeight: "100svh",
       display: "flex",
       flexDirection: "column",
@@ -62,7 +62,7 @@ function LandingPage() {
     }}>
       <Box component="header" sx={{ borderBottom: "1px solid", borderColor: "divider", bgcolor: "rgba(255,255,255,0.92)", flexShrink: 0 }}>
         <Container maxWidth="lg">
-          <Stack direction="row" useFlexGap sx={{ minHeight: { md: 63 }, py: { xs: 1.25, md: 1 }, gap: 1.5, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+          <Stack className="storet-landing-header" direction="row" useFlexGap sx={{ minHeight: { md: 63 }, py: { xs: 1.25, md: 1 }, gap: 1.5, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
             <Stack component={RouterLink} to={APP_ROUTES.home} direction="row" spacing={1.25} sx={{ color: "text.primary", textDecoration: "none", alignItems: "center", flexShrink: 0 }}>
               <Avatar sx={{ width: 38, height: 38, bgcolor: "primary.main", fontWeight: 800 }}>S</Avatar>
               <Box>
@@ -70,7 +70,7 @@ function LandingPage() {
                 <Typography variant="caption" color="text.secondary">Storage, simplified</Typography>
               </Box>
             </Stack>
-            <Stack direction="row" useFlexGap sx={{ ml: "auto", gap: 1, flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", "& .MuiButton-root": { height: 36, px: 1.25, fontSize: "0.8125rem" } }}>
+            <Stack className="storet-landing-links" direction="row" useFlexGap sx={{ ml: "auto", gap: 1, flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", "& .MuiButton-root": { height: 36, px: 1.25, fontSize: "0.8125rem" } }}>
               <Button component={RouterLink} to={APP_ROUTES.support} color="inherit" size="small">Support</Button>
               <Button component={RouterLink} to={APP_ROUTES.auth} color="inherit" size="small" variant="outlined">Log in</Button>
               <Button component={RouterLink} to={`${APP_ROUTES.auth}?mode=signup`} variant="contained" size="small">Create account</Button>
@@ -86,15 +86,15 @@ function LandingPage() {
         background: "radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.12), transparent 42%), radial-gradient(circle at 92% 16%, rgba(20, 184, 166, 0.14), transparent 40%)",
       }}>
         <Container maxWidth="lg">
-          <Box sx={{
+          <Box className="storet-landing-grid" sx={{
             display: "grid",
             gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.2fr) minmax(0, 1fr)" },
             gap: { xs: 3, md: 4, lg: 5 },
             alignItems: "stretch",
             minHeight: { md: "calc(100svh - 64px - var(--landing-page-pad) - var(--landing-page-pad))" },
           }}>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 3, md: 2.5 }, minWidth: 0, "@media (min-width: 900px) and (max-height: 840px)": { gap: 2 } }}>
-              <Stack sx={{ gap: "var(--landing-content-gap)" }}>
+            <Box className="storet-landing-intro" sx={{ display: "flex", flexDirection: "column", gap: { xs: 3, md: 2.5 }, minWidth: 0, "@media (min-width: 900px) and (max-height: 840px)": { gap: 2 } }}>
+              <Stack className="storet-landing-copy" sx={{ gap: "var(--landing-content-gap)" }}>
                 <Chip label="Peer-to-peer storage marketplace" color="primary" variant="outlined" sx={{ alignSelf: "flex-start", bgcolor: "background.paper", fontWeight: 700 }} />
                 <Typography variant="h1" sx={{
                   fontSize: { xs: "2.25rem", sm: "3rem", md: "3.45rem", lg: "3.8rem" },
@@ -117,7 +117,7 @@ function LandingPage() {
                 </Stack>
               </Stack>
 
-              <Stack spacing={1.25} sx={{ mt: "auto" }}>
+              <Stack className="storet-landing-features" spacing={1.25} sx={{ mt: "auto" }}>
                 {featureCards.map(feature => (
                   <Card key={feature.title} variant="outlined" sx={{ borderColor: "rgba(37,99,235,0.1)", borderRadius: "20px", boxShadow: "0 6px 20px rgba(15,23,42,0.035)" }}>
                     <CardContent sx={{ p: "var(--landing-feature-padding)", "&:last-child": { pb: "var(--landing-feature-padding)" } }}>
@@ -134,7 +134,7 @@ function LandingPage() {
               </Stack>
             </Box>
 
-            <Card sx={{ width: "100%", maxWidth: { xs: 520, md: "none" }, justifySelf: "center", minWidth: 0, display: "flex" }}>
+            <Card className="storet-landing-example" sx={{ width: "100%", maxWidth: { xs: 520, md: "none" }, justifySelf: "center", minWidth: 0, display: "flex" }}>
               <CardContent sx={{ width: "100%", display: "flex", flexDirection: "column", gap: "var(--landing-content-gap)", p: "var(--landing-card-padding)", "&:last-child": { pb: "var(--landing-card-padding)" } }}>
                 <Stack direction="row" spacing={2} sx={{ alignItems: "center", justifyContent: "space-between" }}>
                   <Box sx={{ minWidth: 0 }}>
@@ -183,6 +183,11 @@ function LandingPage() {
           </Box>
         </Container>
       </Box>
+      <Stack className="storet-mobile-footer" component="nav" aria-label="More Storet links" direction="row" spacing={2}
+        sx={{ display: { xs: "flex", sm: "none" }, justifyContent: "center", px: 2, pb: 3 }}>
+        <Button component={RouterLink} to={APP_ROUTES.support}>Support</Button>
+        <Button component={RouterLink} to={APP_ROUTES.explore}>Explore spaces</Button>
+      </Stack>
     </Box>
   );
 }

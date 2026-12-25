@@ -7,7 +7,7 @@ function PhotoRow({ url, label, index, count, disabled, onMove, onRemove }) {
   const isSmall = dimensions && dimensions.width < 1200;
 
   return (
-    <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 3, p: 1.5 }}>
+    <Box className="storet-photo-row" sx={{ border: "1px solid", borderColor: "divider", borderRadius: 3, p: 1.5 }}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
         <Box component="img" src={url} alt={label || `Listing photo ${index + 1}`}
           onLoad={(event) => {
@@ -26,7 +26,7 @@ function PhotoRow({ url, label, index, count, disabled, onMove, onRemove }) {
           {dimensions && <Typography variant="caption" color="text.secondary">{dimensions.width} × {dimensions.height} pixels</Typography>}
           {failed && <Typography variant="caption" color="error">Photo preview could not load.</Typography>}
           {isSmall && <Typography variant="caption" color="warning.main">This photo may look soft in the listing header. Use a larger original for a sharper cover.</Typography>}
-          <Stack direction="row" spacing={0.75} useFlexGap flexWrap="wrap">
+          <Stack className="storet-photo-actions" direction="row" spacing={0.75} useFlexGap flexWrap="wrap">
             <Button size="small" variant="outlined" disabled={disabled || index === 0}
               aria-label={`Move photo ${index + 1} earlier`} onClick={() => onMove(index, index - 1)}>Move earlier</Button>
             <Button size="small" variant="outlined" disabled={disabled || index === count - 1}

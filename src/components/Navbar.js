@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MobileNavigation from "./MobileNavigation";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   AppBar,
@@ -145,6 +146,7 @@ function Navbar({ currentUser, onLogout }) {
 
   return (
     <AppBar
+      className="storet-navbar"
       position="sticky"
       elevation={0}
       sx={{
@@ -201,7 +203,16 @@ function Navbar({ currentUser, onLogout }) {
             </Box>
           </Box>
 
+          <MobileNavigation
+            items={visibleNavItems} isLoggedIn={isLoggedIn} userName={userName}
+            activeMode={activeMode} unreadCount={unreadNotificationsCount}
+            canSwitchModes={canSwitchModes} canSelectRenterMode={canSelectRenterMode}
+            canSelectHostMode={canSelectHostMode} onModeSwitch={handleModeSwitch}
+            onLogout={logoutAction ? handleLogout : undefined}
+          />
+
           <Stack
+            className="storet-desktop-nav"
             direction="row"
             alignItems="center"
             justifyContent="flex-end"

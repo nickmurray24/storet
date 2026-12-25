@@ -81,7 +81,7 @@ function RentalDatesCard({ request, onMessageHost }) {
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" }, gap: 2 }}>
             {[["Move-in", request.moveInDate], ["Move-out", request.moveOutDate]].map(([label, date]) => (
-              <Box key={label} sx={{ p: 2, borderRadius: 3, bgcolor: "action.hover", minWidth: 0 }}>
+              <Box className="storet-rental-date" key={label} sx={{ p: 2, borderRadius: 3, bgcolor: "action.hover", minWidth: 0 }}>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>{label}</Typography>
                 <Typography variant="h6" fontWeight={800}>{formatRentalDate(date)}</Typography>
               </Box>
@@ -108,7 +108,7 @@ function getPaidWithLabel(payment = {}) {
 
 function SummaryRow({ label, value, strong = false }) {
   return (
-    <Stack direction="row" justifyContent="space-between" gap={3} alignItems="flex-start"
+    <Stack className="storet-summary-row" direction="row" justifyContent="space-between" gap={3} alignItems="flex-start"
       sx={{ py: 0.75, minWidth: 0, gap: 3, alignItems: "flex-start", justifyContent: "space-between", "& > :first-of-type": { flex: 1, minWidth: 0 },
         "& > :last-child": { maxWidth: "60%", overflowWrap: "anywhere", lineHeight: 1.6, textAlign: "right" } }}>
       <Typography variant="body2" color="text.secondary">
@@ -178,7 +178,7 @@ function CheckoutHero({ icon, eyebrow, title, description, chip }) {
 
 function BookingSummaryCard({ request, pricing }) {
   return (
-    <Card elevation={0} sx={{ border: "1px solid", borderColor: "divider", borderRadius: 4 }}>
+    <Card className="storet-booking-summary" elevation={0} sx={{ border: "1px solid", borderColor: "divider", borderRadius: 4 }}>
       <CardContent sx={{ p: 3 }}>
         <Stack spacing={2.25}>
           <Stack direction="row" spacing={1.25} alignItems="center">
@@ -377,7 +377,7 @@ function CheckoutPage({
 
   if (blockedCheckout) {
     return (
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Container className="storet-checkout-page" maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
         <CheckoutHero
           icon={<LockRoundedIcon fontSize="large" />}
           eyebrow="Checkout"
@@ -394,7 +394,7 @@ function CheckoutPage({
 
   if (request.status === BOOKING_STATUSES.CANCELLED) {
     return (
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Container className="storet-checkout-page" maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
         <CheckoutHero
           icon={<EventAvailableRoundedIcon fontSize="large" />}
           eyebrow="Booking update"
@@ -445,7 +445,7 @@ function CheckoutPage({
         : "Booking confirmed";
 
     return (
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Container className="storet-checkout-page" maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
         <CheckoutHero
           icon={<CheckCircleRoundedIcon fontSize="large" />}
           eyebrow="Receipt"
@@ -487,7 +487,7 @@ function CheckoutPage({
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+    <Container className="storet-checkout-page" maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
       <CheckoutHero
         icon={<PaymentsRoundedIcon fontSize="large" />}
         eyebrow="Secure checkout"
@@ -516,6 +516,7 @@ function CheckoutPage({
       )}
 
       <Box
+        className="storet-checkout-grid"
         sx={{
           display: "grid",
           gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.15fr) minmax(320px, 0.85fr)" },
